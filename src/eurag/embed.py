@@ -41,7 +41,9 @@ class HashingEmbedder:
         lo, hi = self.ngram_range
         for n in range(lo, hi + 1):
             for i in range(len(t) - n + 1):
-                h = int.from_bytes(hashlib.blake2b(t[i : i + n].encode(), digest_size=8).digest())
+                h = int.from_bytes(
+                    hashlib.blake2b(t[i : i + n].encode(), digest_size=8).digest(), "little"
+                )
                 v[h % self.dim] += 1.0
         return v
 
