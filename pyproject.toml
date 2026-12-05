@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "eurag"
+version = "0.1.0"
+description = "Cross-lingual RAG over EU legislation (EUR-Lex) with hybrid retrieval, reranking, citations and evaluation."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+    "numpy>=1.24",
+    "rank-bm25>=0.2.2",
+    "beautifulsoup4>=4.12",
+    "requests>=2.31",
+]
+
+[project.optional-dependencies]
+models = [
+    "torch>=2.1",
+    "sentence-transformers>=3.0",
+    "transformers>=4.44",
+    "accelerate>=0.33",
+]
+app = ["gradio>=4.40"]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[project.scripts]
+eurag = "eurag.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
